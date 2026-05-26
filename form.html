@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form</title>
+  </head>
+  <body>
+    <div style="margin: auto; width: 200px">
+      <form action="" method="Post" enctype="multipart/form-data">
+        <label for="name">Name</label>
+        <input type="text" name="name" id="txtname" class="" required /> <br />
+        <label for="name">Password</label> <br />
+
+        <input
+          type="password"
+          name="password"
+          id="txtpassword"
+          class=""
+          required
+        />
+        <br />
+
+        <label for="sex">Sex</label> <br />
+        <input type="radio" name="sex" id="rmale" /> Male
+        <input type="radio" name="sex" id="rfemale" /> Female <br />
+
+        <label for="dateofbith">Date Of Birth</label> <br />
+        <input type="date" name="dateofbith" id="dob" /> <br />
+
+        <label for="name">Email</label> <br />
+        <input type="email" name="email" id="email" required /> <br />
+
+        <label for="name">Address</label> <br />
+        <textarea name="" rows="5" id=""></textarea> <br />
+
+        <label for="name">Couse</label> <br />
+        <select name="" id="">
+          <option value="">JAVA</option>
+          <option value="">HTML</option>
+          <option value="">CSS</option>
+          <option value="">Java Script</option>
+          <option value="">Python</option>
+        </select>
+
+        <label for="files">Profile Image</label> <br />
+        <input type="file" />
+
+        <input type="checkbox" name="" id="" /> Remember <br />
+
+        <button type="submit">Save Data</button>
+        <button type="reset">clear Data</button>
+      </form>
+    </div>
+  </body>
+</html>
