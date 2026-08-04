@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Sabay Style Hover Animation</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f1f1f1;
+        padding: 40px;
+      }
+
+      .news-container {
+        max-width: 1100px;
+        margin: auto;
+
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .news-card {
+        position: relative;
+        height: 350px;
+
+        overflow: hidden;
+        cursor: pointer;
+        text-decoration: none;
+        background: #222;
+      }
+
+      /* Image */
+      .news-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+
+        transform: scale(1);
+        transition:
+          transform 700ms ease,
+          filter 700ms ease;
+      }
+
+      /* Dark gradient */
+      .news-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.35) 50%,
+          rgba(0, 0, 0, 0.05) 100%
+        );
+
+        transition: background 500ms ease;
+      }
+
+      /* News content */
+      .news-content {
+        position: absolute;
+        left: 25px;
+        right: 25px;
+        bottom: 25px;
+        z-index: 2;
+
+        color: white;
+        transform: translateY(35px);
+        transition: transform 500ms ease;
+      }
+
+      .category {
+        display: inline-block;
+        padding: 7px 14px;
+        margin-bottom: 12px;
+
+        background: #4390f8;
+        color: white;
+        font-size: 13px;
+        font-weight: bold;
+      }
+
+      .news-title {
+        font-size: 25px;
+        line-height: 1.4;
+        margin-bottom: 10px;
+      }
+
+      .news-description {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+
+        font-size: 15px;
+        line-height: 1.6;
+        color: #eeeeee;
+
+        transform: translateY(15px);
+
+        transition:
+          max-height 500ms ease,
+          opacity 400ms ease,
+          transform 500ms ease;
+      }
+
+      /* Hover animations */
+      .news-card:hover img {
+        transform: scale(1.12);
+        filter: brightness(0.8);
+      }
+
+      .news-card:hover::after {
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.95) 0%,
+          rgba(0, 0, 0, 0.45) 65%,
+          rgba(0, 0, 0, 0.1) 100%
+        );
+      }
+
+      .news-card:hover .news-content {
+        transform: translateY(0);
+      }
+
+      .news-card:hover .news-description {
+        max-height: 100px;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        body {
+          padding: 15px;
+        }
+
+        .news-container {
+          grid-template-columns: 1fr;
+        }
+
+        .news-card {
+          height: 300px;
+        }
+
+        .news-title {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="news-container">
+      <a href="#" class="news-card">
+        <img
+          src="https://images.unsplash.com/photo-1495020689067-958852a7765e"
+          alt="News image"
+        />
+
+        <div class="news-content">
+          <span class="category">TECHNOLOGY</span>
+
+          <h2 class="news-title">
+            New technology is changing the digital world
+          </h2>
+
+          <p class="news-description">
+            Learn about the latest technology trends and innovations happening
+            around the world.
+          </p>
+        </div>
+      </a>
+
+      <a href="#" class="news-card">
+        <img
+          src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211"
+          alt="Sports image"
+        />
+
+        <div class="news-content">
+          <span class="category">SPORT</span>
+
+          <h2 class="news-title">The biggest sports event of the year</h2>
+
+          <p class="news-description">
+            Players and supporters are preparing for an exciting international
+            competition.
+          </p>
+        </div>
+      </a>
+    </div>
+  </body>
+</html>
